@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOJARIX - Logiciel de Caisse & Gestion Commerciale</title>
+    <link rel="icon" href="Assets/icone2.ico">
+    <!-- Google Fonts: Poppins for LTR, Cairo for RTL -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= VARIABLES ================= */
+        :root {
+            --bg-dark: #020617;
+            --bg-card: #0F172A;
+            --primary: #3B82F6;
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --secondary: #8B5CF6;
+            --accent: #10B981;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --font-primary: 'Poppins', sans-serif;
+        }
+
+        [dir="rtl"] {
+            --font-primary: 'Cairo', sans-serif;
+        }
+
+        /* ================= GLOBAL ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-primary);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ================= HEADER & NAV ================= */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .logo span {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0d6efd;
+            letter-spacing: 1px;
+            font-family: Arial, sans-serif;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* مظهر قائمة اللغات */
+        .lang-select {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+        
+        .lang-select option {
+            background: var(--bg-dark);
+            color: white;
+        }
+
+        .btn-whatsapp-nav {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 60px;
+            background: radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #fff, #94A3B8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 35px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px var(--primary-glow);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image img:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        /* ================= PAIN POINTS ================= */
+        .pain-points {
+            padding: 80px 5%;
+            background: var(--bg-card);
+            text-align: center;
+        }
+
+        .pain-points h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--bg-dark);
+            padding: 40px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .card i {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ================= SHOWCASE ================= */
+        .showcase {
+            padding: 100px 5%;
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto 100px;
+        }
+
+        .feature-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .feature-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .feature-list li {
+            list-style: none;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li i {
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        .feature-img {
+            flex: 1;
+        }
+
+        .feature-img img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* ================= CTA SECTION ================= */
+        .cta-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('image_789dc0.png') center/cover;
+            padding: 100px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        .btn-large {
+            font-size: 1.2rem;
+            padding: 20px 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            font-weight: 800;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-large:hover {
+            transform: scale(1.05);
+            background: #128C7E;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: var(--bg-dark);
+            padding: 60px 5% 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            text-align: left;
+        }
+
+        /* تصحيح الاتجاه في الفوتر بناءً على لغة الصفحة */
+        [dir="rtl"] .footer-content {
+            text-align: right;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+
+        .footer-col.footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 320px;
+        }
+
+        [dir="rtl"] .footer-col.footer-logo {
+            align-items: flex-start;
+        }
+
+        .footer-col.footer-logo img {
+            width: 170px;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 15px;
+            transition: 0.3s ease;
+        }
+
+        .footer-col.footer-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-col.footer-logo p {
+            color: #b8c2d1;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+            font-family: var(--font-primary);
+        }
+
+        .footer-col.footer-logo strong {
+            color: #0d6efd;
+            font-weight: 700;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 992px) {
+            .hero-container, .feature-row, .feature-row:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-image img { transform: none; }
+            .feature-list li { justify-content: center; }
+            .footer-content { text-align: center; }
+            .footer-col.footer-logo { align-items: center; margin: 0 auto; text-align: center; }
+            
+            [dir="rtl"] .footer-content { text-align: center; }
+            [dir="rtl"] .footer-col.footer-logo { align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="Assets/logopr.png" alt="TOJARIX Logo">
+            <span>TOJARIX</span>
+        </div>
+        <div class="nav-controls">
+            <select class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="fr">Français</option>
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+            </select>
+            <a href="https://wa.me/213549838960" target="_blank" class="btn-whatsapp-nav">
+                <i class="fab fa-whatsapp"></i> <span data-lang="nav_contact">Contactez-nous</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text fade-in">
+                <div class="tagline" data-lang="hero_tagline">🔥 N°1 de la Gestion Commerciale en Algérie</div>
+                <h1 data-lang="hero_title">Le Logiciel de Caisse qui <span>Comprend Vraiment</span> votre Commerce.</h1>
+                <p data-lang="hero_desc">Superettes, Cosmétiques, Quincailleries... TOJARIX est conçu pour vous faire gagner du temps. Encaissez plus vite, gérez les crédits sans papier, et suivez vos bénéfices au dinar près.</p>
+                <div class="hero-cta">
+                    <a href="#features" class="btn-primary" data-lang="hero_btn">Découvrir les avantages</a>
+                </div>
+            </div>
+            <div class="hero-image fade-in">
+                <img src="image_789dc0.png" alt="Dashboard TOJARIX">
+            </div>
+        </div>
+    </section>
+
+    <section class="pain-points" id="features">
+        <h2 data-lang="pain_title">Fini les erreurs de calcul et les carnets perdus</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <i class="fas fa-boxes"></i>
+                <h3 data-lang="card1_title">Gestion Carton / Pièce</h3>
+                <p data-lang="card1_desc">Un système intelligent unique ! Achetez en gros (Fardeau/Boîte) et vendez au détail (Pièce). Le stock et les prix s'ajustent automatiquement.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-barcode"></i>
+                <h3 data-lang="card2_title">Code-barres Multiples</h3>
+                <p data-lang="card2_desc">Le même produit a changé de code-barres ? Aucun problème. TOJARIX permet d'associer plusieurs codes-barres à un seul article facilement.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-book-open"></i>
+                <h3 data-lang="card3_title">Le Cahier de Crédit Digital</h3>
+                <p data-lang="card3_desc">Suivez les dettes de vos clients fidèles. Un affichage clair de qui vous doit combien, avec un historique détaillé des versements.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase">
+        
+        <div class="feature-row">
+            <div class="feature-text">
+                <h2 data-lang="feat1_title">Caisse Ultra-Rapide (POS)</h2>
+                <p data-lang="feat1_desc">Une interface conçue pour les heures de pointe. Servez vos clients en un clin d'œil sans utiliser la souris, grâce aux raccourcis clavier (F1, F4, F12).</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> <span data-lang="feat1_l1">Recherche ultra-rapide par code-barres ou nom.</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-lang="feat1_l2">Raccourcis pour remises et versements divers.</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-lang="feat1_l3">Impression de tickets de caisse personnalisés.</span></li>
+                </ul>
+            </div>
+            <div class="feature-img">
+                <img src="image_7896ba.png" alt="Point de vente TOJARIX">
+            </div>
+        </div>
+
+        <div class="feature-row">
+            <div class="feature-text">
+                <h2 data-lang="feat2_title">Gestion des Achats & Fournisseurs</h2>
+                <p data-lang="feat2_desc">Maîtrisez vos entrées de stock de manière professionnelle. Dès que vous enregistrez une facture d'achat, le système calcule automatiquement vos nouvelles marges.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> <span data-lang="feat2_l1">Alertes intelligentes en cas d'augmentation des prix d'achat.</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-lang="feat2_l2">Suivi des dettes envers vos fournisseurs.</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-lang="feat2_l3">Historique complet et exportation Excel.</span></li>
+                </ul>
+            </div>
+            <div class="feature-img">
+                <img src="image_789a7a.png" alt="Achats TOJARIX">
+            </div>
+        </div>
+
+        <div class="feature-row">
+            <div class="feature-text">
+                <h2 data-lang="feat3_title">Fichier Clients & Dettes</h2>
+                <p data-lang="feat3_desc">Oubliez le fameux "Carnet de crédit" papier. L'interface clients met en évidence les montants impayés en rouge pour ne plus jamais perdre un dinar.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> <span data-lang="feat3_l1">Historique de tous les achats par client.</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-lang="feat3_l2">Saisie rapide des versements et acomptes.</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span data-lang="feat3_l3">Base de données sécurisée.</span></li>
+                </ul>
+            </div>
+            <div class="feature-img">
+                <img src="image_788f58.png" alt="Clients TOJARIX">
+            </div>
+        </div>
+
+    </section>
+
+    <section class="cta-section">
+        <h2 data-lang="cta_title">Prêt à moderniser votre commerce ?</h2>
+        <p data-lang="cta_desc">Rejoignez les dizaines de commerçants qui ont déjà fait confiance à l'expertise de Karix-Tech. Demandez votre version d'essai ou achetez votre licence à vie dès aujourd'hui.</p>
+        <a href="https://wa.me/213549838960" target="_blank" class="btn-large">
+            <i class="fab fa-whatsapp fa-lg"></i> <span data-lang="cta_btn">Discuter sur WhatsApp</span>
+        </a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col footer-logo">
+                <img src="logo1.png" alt="Karix-Tech Logo">
+                <p data-lang="footer_desc">Développé avec passion par <strong>Karix-Tech</strong>. Notre mission est d'accompagner la transformation digitale des commerces en Algérie avec des solutions robustes et sur-mesure.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-lang="footer_prod">Produit</h4>
+                <a href="#features" data-lang="footer_link1">Fonctionnalités</a>
+                <a href="#" data-lang="footer_link2">Mises à jour</a>
+                <a href="#" data-lang="footer_link3">Matériel compatible</a>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-lang="footer_contact">Contactez-nous</h4>
+                <p dir="ltr"><i class="fab fa-whatsapp" style="color: #25D366; margin-right: 8px;"></i> 0549 83 89 60</p>
+                <p dir="ltr"><i class="fas fa-envelope" style="color: var(--primary); margin-right: 8px;"></i> karixtech1@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--secondary); margin-right: 8px;"></i> <span data-lang="footer_loc">Algérie</span></p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p data-lang="footer_copy">&copy; 2026 Karix-Tech. Tous droits réservés. Produit : TOJARIX.</p>
+        </div>
+    </footer>
+
+    <!-- SCROLL ANIMATION & LANGUAGE LOGIC -->
+    <script>
+        // Scroll Animations
+        document.addEventListener("DOMContentLoaded", function() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            elements.forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.8s ease-out';
+                observer.observe(el);
+            });
+        });
+
+        // Language Dictionary
+        const translations = {
+            fr: {
+                nav_contact: "Contactez-nous",
+                hero_tagline: "🔥 N°1 de la Gestion Commerciale en Algérie",
+                hero_title: "Le Logiciel de Caisse qui <span>Comprend Vraiment</span> votre Commerce.",
+                hero_desc: "Superettes, Cosmétiques, Quincailleries... TOJARIX est conçu pour vous faire gagner du temps. Encaissez plus vite, gérez les crédits sans papier, et suivez vos bénéfices au dinar près.",
+                hero_btn: "Découvrir les avantages",
+                pain_title: "Fini les erreurs de calcul et les carnets perdus",
+                card1_title: "Gestion Carton / Pièce",
+                card1_desc: "Un système intelligent unique ! Achetez en gros (Fardeau/Boîte) et vendez au détail (Pièce). Le stock et les prix s'ajustent automatiquement.",
+                card2_title: "Code-barres Multiples",
+                card2_desc: "Le même produit a changé de code-barres ? Aucun problème. TOJARIX permet d'associer plusieurs codes-barres à un seul article facilement.",
+                card3_title: "Le Cahier de Crédit Digital",
+                card3_desc: "Suivez les dettes de vos clients fidèles. Un affichage clair de qui vous doit combien, avec un historique détaillé des versements.",
+                feat1_title: "Caisse Ultra-Rapide (POS)",
+                feat1_desc: "Une interface conçue pour les heures de pointe. Servez vos clients en un clin d'œil sans utiliser la souris, grâce aux raccourcis clavier (F1, F4, F12).",
+                feat1_l1: "Recherche ultra-rapide par code-barres ou nom.",
+                feat1_l2: "Raccourcis pour remises et versements divers.",
+                feat1_l3: "Impression de tickets de caisse personnalisés.",
+                feat2_title: "Gestion des Achats & Fournisseurs",
+                feat2_desc: "Maîtrisez vos entrées de stock de manière professionnelle. Dès que vous enregistrez une facture d'achat, le système calcule automatiquement vos nouvelles marges.",
+                feat2_l1: "Alertes intelligentes en cas d'augmentation des prix d'achat.",
+                feat2_l2: "Suivi des dettes envers vos fournisseurs.",
+                feat2_l3: "Historique complet et exportation Excel.",
+                feat3_title: "Fichier Clients & Dettes",
+                feat3_desc: "Oubliez le fameux 'Carnet de crédit' papier. L'interface clients met en évidence les montants impayés en rouge pour ne plus jamais perdre un dinar.",
+                feat3_l1: "Historique de tous les achats par client.",
+                feat3_l2: "Saisie rapide des versements et acomptes.",
+                feat3_l3: "Base de données sécurisée.",
+                cta_title: "Prêt à moderniser votre commerce ?",
+                cta_desc: "Rejoignez les dizaines de commerçants qui ont déjà fait confiance à l'expertise de Karix-Tech. Demandez votre version d'essai ou achetez votre licence à vie dès aujourd'hui.",
+                cta_btn: "Discuter sur WhatsApp",
+                footer_desc: "Développé avec passion par <strong>Karix-Tech</strong>. Notre mission est d'accompagner la transformation digitale des commerces en Algérie avec des solutions robustes et sur-mesure.",
+                footer_prod: "Produit",
+                footer_link1: "Fonctionnalités",
+                footer_link2: "Mises à jour",
+                footer_link3: "Matériel compatible",
+                footer_contact: "Contactez-nous",
+                footer_loc: "Algérie",
+                footer_copy: "&copy; 2026 Karix-Tech. Tous droits réservés. Produit : TOJARIX."
+            },
+            ar: {
+                nav_contact: "تواصل معنا",
+                hero_tagline: "🔥 رقم 1 في التسيير التجاري في الجزائر",
+                hero_title: "برنامج الكاسة الذي <span>يفهم تجارتك</span> حقاً.",
+                hero_desc: "سوبيرات، كوسميتيك، خردوات... TOJARIX مصمم ليوفر وقتك. قم بالبيع بسرعة، سير الكريدي بدون أوراق، وراقب أرباحك بالدينار.",
+                hero_btn: "اكتشف المميزات",
+                pain_title: "وداعاً لأخطاء الحساب وضياع الكريدي",
+                card1_title: "تسيير الكارطون والحبة",
+                card1_desc: "نظام ذكي فريد! اشترِ بالجملة (فاردو/علبة) وبع بالتجزئة (حبة). المخزون والأسعار تتعدل تلقائياً.",
+                card2_title: "باركود متعدد",
+                card2_desc: "نفس المنتج تغير الباركود الخاص به؟ لا مشكلة. TOJARIX يسمح لك بربط عدة باركودات لمنتج واحد بسهولة.",
+                card3_title: "كراس الكريدي الرقمي",
+                card3_desc: "تابع ديون زبائنك الأوفياء. عرض واضح لمن يدين لك وبكم، مع سجل مفصل للدفعات والتسديدات.",
+                feat1_title: "نقطة بيع سريعة جداً (POS)",
+                feat1_desc: "واجهة مصممة لأوقات الذروة. اخدم زبائنك في لمح البصر بدون استخدام الفأرة، بفضل اختصارات لوحة المفاتيح (F1, F4, F12).",
+                feat1_l1: "بحث فائق السرعة بالباركود أو الاسم.",
+                feat1_l2: "اختصارات للتخفيضات (Remise) والمدفوعات المتنوعة.",
+                feat1_l3: "طباعة تذاكر كاسة (Tickets) مخصصة.",
+                feat2_title: "تسيير المشتريات والموردين",
+                feat2_desc: "تحكم في دخول السلع باحترافية. بمجرد تسجيل فاتورة الشراء، يحسب النظام هوامش الربح الجديدة تلقائياً.",
+                feat2_l1: "تنبيهات ذكية في حال ارتفاع أسعار الشراء.",
+                feat2_l2: "متابعة الديون تجاه مورديك.",
+                feat2_l3: "سجل كامل وتصدير إلى Excel.",
+                feat3_title: "سجل الزبائن والديون",
+                feat3_desc: "انسَ 'كراس الكريدي' الورقي. واجهة الزبائن تبرز المبالغ غير المدفوعة باللون الأحمر حتى لا يضيع حقك أبداً.",
+                feat3_l1: "سجل لجميع مشتريات كل زبون.",
+                feat3_l2: "إدخال سريع للدفعات (Versements).",
+                feat3_l3: "قاعدة بيانات آمنة ومحمية.",
+                cta_title: "مستعد لعصرنة محلك؟",
+                cta_desc: "انضم إلى عشرات التجار الذين وثقوا بخبرة Karix-Tech. اطلب نسختك التجريبية أو اشترِ رخصتك مدى الحياة اليوم.",
+                cta_btn: "تحدث معنا عبر WhatsApp",
+                footer_desc: "تم تطويره بشغف بواسطة <strong>Karix-Tech</strong>. مهمتنا هي مرافقة التحول الرقمي للتجارة في الجزائر بحلول قوية ومخصصة.",
+                footer_prod: "المنتج",
+                footer_link1: "المميزات",
+                footer_link2: "التحديثات",
+                footer_link3: "الأجهزة المتوافقة",
+                footer_contact: "تواصل معنا",
+                footer_loc: "الجزائر",
+                footer_copy: "&copy; 2026 Karix-Tech. جميع الحقوق محفوظة. المنتج: TOJARIX."
+            },
+            en: {
+                nav_contact: "Contact Us",
+                hero_tagline: "🔥 #1 Retail Management Software in Algeria",
+                hero_title: "The POS Software That <span>Truly Understands</span> Your Business.",
+                hero_desc: "Supermarkets, Cosmetics, Hardware stores... TOJARIX is built to save you time. Checkout faster, manage paperless credit, and track your profits to the last dinar.",
+                hero_btn: "Discover Features",
+                pain_title: "No More Calculation Errors & Lost Notebooks",
+                card1_title: "Box / Piece Management",
+                card1_desc: "A unique smart system! Buy in bulk (Box) and sell in retail (Piece). Stock and prices adjust automatically.",
+                card2_title: "Multiple Barcodes",
+                card2_desc: "Same product changed its barcode? No problem. TOJARIX easily links multiple barcodes to a single item.",
+                card3_title: "Digital Credit Ledger",
+                card3_desc: "Track debts of your loyal customers. Clear display of who owes you what, with a detailed history of payments.",
+                feat1_title: "Lightning Fast POS",
+                feat1_desc: "An interface designed for rush hours. Serve customers in the blink of an eye without touching the mouse, using keyboard shortcuts (F1, F4, F12).",
+                feat1_l1: "Ultra-fast search by barcode or name.",
+                feat1_l2: "Shortcuts for discounts and various payments.",
+                feat1_l3: "Customized receipt printing.",
+                feat2_title: "Purchases & Suppliers Management",
+                feat2_desc: "Master your stock entries professionally. As soon as you log a purchase invoice, the system automatically calculates your new profit margins.",
+                feat2_l1: "Smart alerts for purchase price increases.",
+                feat2_l2: "Track your debts to suppliers.",
+                feat2_l3: "Full history and Excel export.",
+                feat3_title: "Customers & Debts File",
+                feat3_desc: "Forget the paper 'Credit Book'. The customer interface highlights unpaid amounts in red so you never lose a single dinar.",
+                feat3_l1: "History of all purchases per customer.",
+                feat3_l2: "Fast entry of installments and payments.",
+                feat3_l3: "Secure and protected database.",
+                cta_title: "Ready to modernize your store?",
+                cta_desc: "Join dozens of merchants who already trust Karix-Tech's expertise. Request your trial version or buy your lifetime license today.",
+                cta_btn: "Chat on WhatsApp",
+                footer_desc: "Developed with passion by <strong>Karix-Tech</strong>. Our mission is to support the digital transformation of businesses in Algeria with robust, tailor-made solutions.",
+                footer_prod: "Product",
+                footer_link1: "Features",
+                footer_link2: "Updates",
+                footer_link3: "Compatible Hardware",
+                footer_contact: "Contact Us",
+                footer_loc: "Algeria",
+                footer_copy: "&copy; 2026 Karix-Tech. All rights reserved. Product: TOJARIX."
+            }
+        };
+
+        function changeLanguage(lang) {
+            // تحديث اتجاه الصفحة
+            const htmlRoot = document.getElementById('html-root');
+            if (lang === 'ar') {
+                htmlRoot.setAttribute('dir', 'rtl');
+            } else {
+                htmlRoot.setAttribute('dir', 'ltr');
+            }
+
+            // تبديل النصوص بناءً على مفتاح Data-lang
+            const elementsToTranslate = document.querySelectorAll('[data-lang]');
+            elementsToTranslate.forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>
